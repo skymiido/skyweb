@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyWeb - Communauté</title>
+    
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Urbanist:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Liaison vers ton unique fichier CSS -->
+    <link rel="stylesheet" href="index.css">
+
+    <!-- Styles exclusifs pour l'espace discussion -->
+    <style>
+        .zone-commu {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .titre-commu {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Le formulaire pour écrire */
+        .formulaire-message {
+            background-color: var(--bg-carte);
+            border: 3px solid #334155;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            margin-bottom: 40px;
+        }
+
+        .form-groupe {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .form-groupe label {
+            font-family: 'Urbanist', sans-serif;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .form-groupe input, .form-groupe textarea {
+            background: #0f172a;
+            border: 2px solid #334155;
+            padding: 12px;
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Urbanist', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-groupe input:focus, .form-groupe textarea:focus {
+            outline: none;
+            border-color: var(--couleur-or);
+        }
+
+        .btn-envoyer {
+            background: var(--couleur-or);
+            color: #000;
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 1.2rem;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .btn-envoyer:hover {
+            transform: scale(1.03);
+            background: #fff;
+        }
+
+        /* Le fil de discussion */
+        .fil-discussion {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .bulle-message {
+            background: #1e293b;
+            border-left: 5px solid var(--couleur-or);
+            padding: 20px;
+            border-radius: 0 12px 12px 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: apparition 0.4s ease-out;
+        }
+
+        .message-entete {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-family: 'Urbanist', sans-serif;
+        }
+
+        .message-pseudo {
+            font-weight: bold;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .message-date {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .message-texte {
+            font-family: 'Urbanist', sans-serif;
+            color: var(--couleur-texte-secondaire);
+            line-height: 1.5;
+            margin: 0;
+            white-space: pre-wrap; /* Garde les retours à la ligne */
+        }
+
+        @keyframes apparition {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- EN-TÊTE DU SITE -->
+    <header>
+        <h1 class="logo-site">SKY<span>WEB</span></h1>
+        <p class="slogan">Le Portail Ultime des Maîtres des Skylands</p>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="jeux.html">Les Jeux</a></li>
+                <li><a href="skylanders.html">Les Skylanders</a></li>
+                <li><a href="communaute.html" class="active">Communauté</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ZONE COMMUNAUTÉ -->
+    <main class="zone-commu">
+        
+        <div class="titre-commu">
+            <h2 style="font-family: 'Luckiest Guy', cursive; font-size: 2.5rem; margin-bottom: 10px;">La Taverne des Skylands</h2>
+            <p style="font-family: 'Urbanist', sans-serif; color: var(--couleur-texte-secondaire);">Laisse un message sur le Portail pour discuter avec les autres Maîtres !</p>
+        </div>
+
+        <!-- FORMULAIRE POUR ÉCRIRE -->
+        <div class="formulaire-message">
+            <form id="formMessage">
+                <div class="form-groupe">
+                    <label for="pseudo">Ton Pseudo de Maître du Portail :</label>
+                    <input type="text" id="pseudo" placeholder="Ex: SpyroFan62" required>
+                </div>
+                <div class="form-groupe">
+                    <label for="message">Ton Message :</label>
+                    <textarea id="message" rows="4" placeholder="Partage ta collection, pose une question sur le 100%..." required></textarea>
+                </div>
+                <button type="submit" class="btn-envoyer">Invoquer le Message 🔮</button>
+            </form>
+        </div>
+
+        <!-- ZONE OÙ S'AFFICHENT LES MESSAGES -->
+        <h3 style="font-family: 'Luckiest Guy', cursive; font-size: 1.8rem; margin-bottom: 20px; color: #fff;">Messages récents</h3>
+        <div class="fil-discussion" id="filDiscussion">
+            <!-- Messages de démo (qui seront rejoints par les nouveaux) -->
+            <div class="bulle-message">
+                <div class="message-entete">
+                    <span class="message-pseudo">Maître_Eon</span>
+                    <span class="message-date">Il y a 2 minutes</span>
+                </div>
+                <p class="message-texte">Bienvenue dans la taverne ! C'est l'endroit parfait pour élaborer des stratégies contre Kaos ou frimer avec vos figurines de Géants. Que la magie soit avec vous !</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <p>&copy; 2026 SkyWeb - Site créé par un fan pour la communauté Skylanders.</p>
+    </footer>
+
+    <!-- SCRIPT POUR FAIRE FONCTIONNER LE CHAT EN DIRECT -->
+    <script {important}>
+        document.getElementById('formMessage').addEventListener('submit', function(e) {
+            e.preventDefault(); // Empêche la page de se recharger
+
+            // Récupération des données tapées
+            const pseudo = document.getElementById('pseudo').value;
+            const messageText = document.getElementById('message').value;
+            
+            // Création de la bulle de message HTML
+            const nouvelleBulle = document.createElement('div');
+            nouvelleBulle.className = 'bulle-message';
+            
+            nouvelleBulle.innerHTML = `
+                <div class="message-entete">
+                    <span class="message-pseudo">${pseudo}</span>
+                    <span class="message-date">À l'instant</span>
+                </div>
+                <p class="message-texte">${messageText}</p>
+            `;
+
+            // Ajout du message tout en haut du fil de discussion
+            const fil = document.getElementById('filDiscussion');
+            fil.insertBefore(nouvelleBulle, fil.firstChild);
+
+            // Vider les champs du formulaire après envoi
+            document.getElementById('pseudo').value = '';
+            document.getElementById('message').value = '';
+        });
+    </script>
+
+</body>
+</html>

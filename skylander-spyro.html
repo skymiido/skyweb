@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyWeb - Spyro</title>
+    
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Urbanist:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Liaison vers ton fichier CSS global -->
+    <link rel="stylesheet" href="index.css">
+
+    <style>
+        /* Conteneur principal de la fiche */
+        .fiche-personnage {
+            display: flex;
+            min-height: 65vh;
+            background: #141414; 
+            border-radius: 20px;
+            margin: 60px auto;
+            max-width: 1100px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            position: relative; /* Important pour positionner Spyro par rapport à ce bloc */
+        }
+
+        /* COLONNE GAUCHE : Juste le fond violet penché */
+        .colonne-element-fond {
+            flex: 1.1;
+            background: linear-gradient(135deg, #7A2F8F, #4A1559); /* Dégradé violet Magie */
+            /* Découpe de la pente */
+            clip-path: polygon(0 0, 85% 0, 100% 100%, 0% 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end; /* Aligne le badge en bas */
+            align-items: flex-start;
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Le Badge Élément reste sagement dans sa colonne */
+        .badge-element {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-family: 'Urbanist', sans-serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        /* L'IMAGE DÉTOURÉE DE SPYRO (La magie est ici !) */
+        .photo-spyro-sortante {
+            position: absolute;
+            left: 2%;         /* Positionne l'image à cheval sur la gauche */
+            top: 50%;
+            transform: translateY(-50%) scale(1); /* Centre verticalement */
+            width: 38%;       /* Ajuste la taille pour qu'elle déborde à droite */
+            max-height: 110%; /* Permet de dépasser un tout petit peu en haut/bas si besoin */
+            object-fit: contain;
+            z-index: 3;        /* Passe AU-DESSUS de la pente violette et du texte */
+            filter: drop-shadow(10px 20px 15px rgba(0, 0, 0, 0.7)); /* Ombre portée sur le fond et l'histoire */
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none; /* Évite de bloquer la sélection du texte à côté */
+        }
+
+        /* Petit effet dynamique quand on survole la fiche */
+        .fiche-personnage:hover .photo-spyro-sortante {
+            transform: translateY(-55%) scale(1.05) rotate(3deg); /* Donne un effet de saut / envol */
+        }
+
+        /* COLONNE DROITE : L'Histoire */
+        .colonne-histoire {
+            flex: 2;
+            padding: 60px 50px 60px 140px; /* Énorme marge à gauche (140px) pour laisser de la place à l'image qui déborde */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        /* Nom du Skylander */
+        .nom-skylander {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 3.8rem;
+            color: #FFD700;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-shadow: 3px 3px 0px #000;
+        }
+
+        .titre-histoire {
+            font-family: 'Urbanist', sans-serif;
+            font-size: 1.1rem;
+            color: #A349A4; /* Violet clair lumineux */
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        /* Texte officiel */
+        .texte-recit {
+            font-family: 'Urbanist', sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #E0E0E0;
+            text-align: justify;
+        }
+
+        /* Bouton Retour */
+        .btn-retour {
+            align-self: flex-start;
+            margin-top: 30px;
+            background: #222;
+            color: #fff;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-family: 'Urbanist', sans-serif;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid #333;
+            pointer-events: auto; /* Réactive le clic */
+        }
+        .btn-retour:hover {
+            background: #7A2F8F;
+            border-color: #7A2F8F;
+            transform: translateX(-5px);
+        }
+
+        /* Gestion de l'affichage sur Téléphones */
+        @media (max-width: 850px) {
+            .fiche-personnage {
+                flex-direction: column;
+                margin: 80px 20px 20px 20px; /* Marge en haut pour laisser la place à Spyro */
+                min-height: auto;
+            }
+            .colonne-element-fond {
+                clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+                height: 180px;
+                justify-content: flex-start;
+                padding: 20px;
+            }
+            .photo-spyro-sortante {
+                width: 220px;
+                left: 50%;
+                top: 0;
+                transform: translate(-50%, -40%); /* Spyro sort par le haut sur mobile */
+            }
+            .fiche-personnage:hover .photo-spyro-sortante {
+                transform: translate(-50%, -45%) scale(1.05);
+            }
+            .colonne-histoire {
+                padding: 40px 20px;
+            }
+            .nom-skylander {
+                font-size: 2.8rem;
+                text-align: center;
+            }
+            .titre-histoire {
+                text-align: center;
+            }
+            .btn-retour {
+                align-self: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- EN-TÊTE -->
+    <header>
+        <h1 class="logo-site">SKY<span>WEB</span></h1>
+        <p class="slogan">Le Portail Ultime des Maîtres des Skylands</p>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="jeux.html">Les Jeux</a></li>
+                <li><a href="skylanders.html" class="active">Les Skylanders</a></li>
+                <li><a href="elements.html">Les Éléments</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ZONE DE LA FICHE -->
+    <main style="padding: 20px; overflow: visible;">
+        
+        <div class="fiche-personnage">
+            
+            <!-- L'image transparente (PNG détouré) de Spyro placée en absolu pour sortir du cadre -->
+            <img src="image/skylanders/spyro.png" alt="Spyro le Dragon" class="photo-spyro-sortante">
+
+            <!-- 1. La colonne de couleur en arrière-plan -->
+            <div class="colonne-element-fond">
+                <div class="badge-element">Magie</div>
+            </div>
+
+            <!-- 2. La zone de texte décalée vers la droite -->
+            <div class="colonne-histoire">
+                <h2 class="nom-skylander">SPYRO</h2>
+                <div class="titre-histoire">L'histoire officielle du Skylander</div>
+                
+                <p class="texte-recit">
+                    Spyro est issu d'une lignée rare de dragons magiques violets, originaire d'une terre lointaine où peu osent s'aventurer. C'est un voyageur infatigable qui a accompli d'innombrables exploits à travers les mondes, protégeant toujours ceux qui en avaient le plus besoin. Ses ailes lui permettent de fendre les airs à toute vitesse, tandis que ses cornes acérées et son souffle de feu légendaire font trembler ses ennemis. <br><br>
+                    Remarqué pour son courage sans faille et son cœur pur, il a été personnellement choisi par le grand Maître Eon pour devenir l'un des tout premiers Skylanders. Depuis ce jour, Spyro est devenu le symbole de la résistance contre le maléfique Kaos, menant la charge pour défendre le Cœur de Lumière et ramener la paix dans l'ensemble des Skylands.
+                </p>
+
+                <a href="skylanders.html" class="btn-retour">← Retour aux figurines</a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <p>&copy; 2026 SkyWeb - Site créé par un fan pour la communauté Skylanders.</p>
+    </footer>
+
+</body>
+</html>

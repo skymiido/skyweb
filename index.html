@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyWeb - L'Encyclopédie Skylanders</title>
+    
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Urbanist:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Lien vers le CSS global -->
+    <link rel="stylesheet" href="index.css">
+
+    <style>
+        .bienvenue {
+            background-color: var(--bg-carte);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 6px solid #3b82f6;
+            margin-bottom: 50px;
+        }
+
+        .bienvenue p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .grille-actus {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .carte-actu {
+            background-color: var(--bg-carte);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #334155;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .carte-actu:hover {
+            transform: translateY(-5px);
+            border-color: var(--couleur-or);
+        }
+
+        .actu-badge {
+            background-color: #ef4444; 
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            display: inline-block;
+            margin: 20px 20px 0 20px;
+            border-radius: 4px;
+            text-shadow: 1px 1px 0px #000, -1px -1px 0px #000, 1px -1px 0px #000, -1px 1px 0px #000;
+        }
+
+        .actu-badge.boutique { background-color: #3b82f6; } 
+        .actu-badge.commu { background-color: #10b981; } 
+
+        .carte-actu h3 {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 1.5rem;
+            margin: 10px 20px;
+            color: var(--couleur-texte);
+            text-shadow: 
+                2px  2px 0px #000,
+               -2px -2px 0px #000,
+                2px -2px 0px #000,
+               -2px  2px 0px #000,
+                0px  2px 0px #000,
+                0px -2px 0px #000,
+                2px  0px 0px #000,
+               -2px  0px 0px #000;
+        }
+
+        .actu-date {
+            font-size: 0.9rem;
+            color: var(--couleur-texte-secondaire);
+            margin: 0 20px 15px 20px;
+        }
+
+        .carte-actu p {
+            margin: 0 20px 20px 20px;
+            line-height: 1.5;
+            color: #ffffff;
+            text-shadow: 
+                1px  1px 0px #000,
+               -1px -1px 0px #000,
+                1px -1px 0px #000,
+               -1px  1px 0px #000;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="logo-site">SKY<span>WEB</span></h1>
+        <p class="slogan">Le Portail Ultime des Maîtres des Skylands</p>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="jeux.html">Les Jeux</a></li>
+                <li><a href="skylanders.html">Les Skylanders</a></li>
+                <li><a href="communaute.html">Communauté</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="bienvenue">
+            <h2>Bienvenue, Maître du Portail !</h2>
+            <p>Tu viens de poser ton pied virtuel sur <strong>SkyWeb</strong>, le projet d'encyclopédie absolue sur l'univers de Skylanders.</p>
+        </section>
+
+        <section>
+            <h2>Dernières Actualités des Skylands</h2>
+            <div class="grille-actus" id="zone-actus"></div>
+        </section>
+    </main>
+
+    
+
+    <script>
+        const mesActualites = [
+            {
+                "categorie": "Boutique",
+                "badgeClass": "boutique",
+                "titre": "Les figurines Skylanders chez Youtooz !",
+                "date": "Posté le 15 Mai 2026",
+                "texte": "La marque Youtooz a officiellement sorti des figurines de collection de Trigger Happy et Spyro. Clique pour voir les modèles sur leur boutique officielle.",
+                "lien": "https://youtooz.com/collections/skylanders"
+            },
+            {
+                "categorie": "Rumeur",
+                "badgeClass": "",
+                "titre": "Où en est la licence aujourd'hui ?",
+                "date": "Posté le 28 Mai 2026",
+                "texte": "Depuis le rachat d'Activision-Blizzard par Microsoft, les rumeurs sur un retour de la série s'intensifient sur le Reddit officiel de la communauté. Retrouve toutes les discussions !",
+                "lien": "https://www.reddit.com/r/skylanders/"
+            },
+            {
+                "categorie": "Communauté",
+                "badgeClass": "commu",
+                "titre": "Lancement officiel de SkyWeb",
+                "date": "Posté aujourd'hui",
+                "texte": "Le développement de notre encyclopédie a commencé. Prochaine étape : intégrer la liste complète de tous les jeux Skylanders !",
+                "lien": "jeux.html"
+            }
+        ];
+
+        
+        const zoneActus = document.getElementById('zone-actus');
+        mesActualites.forEach(actu => {
+            const estLienExterne = actu.lien.startsWith('http');
+            const cible = estLienExterne ? 'target="_blank"' : '';
+            const structureActu = `
+                <a href="${actu.lien}" ${cible} style="text-decoration: none; color: inherit;">
+                    <article class="carte-actu">
+                        <span class="actu-badge ${actu.badgeClass}">${actu.categorie}</span>
+                        <h3>${actu.titre}</h3>
+                        <p class="actu-date">${actu.date}</p>
+                        <p>${actu.texte}</p>
+                    </article>
+                </a>
+            `;
+            zoneActus.innerHTML += structureActu;
+        });
+    </script>
+    <!-- SECTION INFORMATIONS DU SITE -->
+<section class="infos-site-bloc">
+    <h2>🔮 Tableau de Bord du Portail</h2>
+    <div class="contenu-infos">
+        <div class="info-carte">
+            <h3>Le Projet</h3>
+            <p>Bienvenue sur <strong>SkyWeb</strong> ! Ce site est une encyclopédie interactive créée par un passionné, regroupant l'intégralité absolue de toutes les générations de figurines Skylanders, de 2011 à 2016.</p>
+        </div>
+        <div class="info-carte">
+            <h3>État du Site</h3>
+            <p>Le grimoire est actuellement en cours de rédaction. La base de données contient déjà plus de 160 héros, et les fiches détaillées (comme celle de Spyro) arrivent progressivement !</p>
+        </div>
+        <div class="info-carte">
+            <h3>Prochaine MàJ</h3>
+            <ul>
+                <li>Intégration des images locales détourées</li>
+                <li>Terminer toutes les fiches des personnages</li>
+                <li>Guide complet pour finir Skylanders: Spyro's Adventure à 100%</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<footer>
+        <p>&copy; 2026 SkyWeb - Site créé par un fan pour la communauté Skylanders.</p>
+    </footer>
+</body>
+</html>

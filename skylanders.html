@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyWeb - Les Figurines Skylanders</title>
+    
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Urbanist:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Liaison vers ton unique fichier CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- EN-TÊTE DU SITE -->
+    <header>
+        <h1 class="logo-site">SKY<span>WEB</span></h1>
+        <p class="slogan">Le Portail Ultime des Maîtres des Skylands</p>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="jeux.html">Les Jeux</a></li>
+                <li><a href="skylanders.html" class="active">Les Skylanders</a></li>
+                <li><a href="communaute.html">Communauté</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+        
+        <div class="conteneur-recherche">
+            <h2>Rechercher un Skylander</h2>
+            <input type="text" id="barreRecherche" class="barre-recherche" placeholder="Tape le nom de ton héros... (ex: Spyro)">
+        </div>
+
+        <!-- Zone de la Grille où s'affichent les boutons -->
+        <div class="grille-skylanders" id="grilleSkylanders"></div>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <p>&copy; 2026 SkyWeb - Site créé par un fan pour la communauté Skylanders.</p>
+    </footer>
+
+    <!-- LE MOTEUR DE RECHERCHE ET LA BASE DE DONNÉES COMPLÈTE -->
+    <script>
+        const listeSkylanders = [
+            // --- JEU 1 : SPYRO'S ADVENTURE (2011) ---
+            { nom: "Spyro", lien: "skylander-spyro.html", image: "image/skylanders/spyro.png" },
+            { nom: "Voodood", lien: "skylander-voodood.html", image: "image/skylanders/Voodood.png" },
+            { nom: "Double Trouble", lien: "skylander-double-trouble.html", image: "image/skylanders/Double_Trouble.png" },
+            { nom: "Wrecking Ball", lien: "skylander-wrecking-ball.html", image: "image/skylanders/wrecking-ball.png" },
+            { nom: "Gill Grunt", lien: "skylander-gill-grunt.html", image: "image/skylanders/gill-grunt.png" },
+            { nom: "Slam Bam", lien: "skylander-slam-bam.html", image: "image/skylanders/slam-bam.png" },
+            { nom: "Wham-Shell", lien: "skylander-wham-shell.html", image: "image/skylanders/wham-shell.png" },
+            { nom: "Zap", lien: "skylander-zap.html", image: "image/skylanders/zap.png" },
+            { nom: "Terrafin", lien: "skylander-terrafin.html", image: "image/skylanders/terrafin.png" },
+            { nom: "Bash", lien: "skylander-bash.html", image: "image/skylanders/bash.png" },
+            { nom: "Prism Break", lien: "skylander-prism-break.html", image: "image/skylanders/prism-break.png" },
+            { nom: "Dino-Rang", lien: "skylander-dino-rang.html", image: "image/skylanders/dino-rang.png" },
+            { nom: "Eruptor", lien: "skylander-eruptor.html", image: "image/skylanders/eruptor.png" },
+            { nom: "Ignitor", lien: "skylander-ignitor.html", image: "image/skylanders/ignitor.png" },
+            { nom: "Flameslinger", lien: "skylander-flameslinger.html", image: "image/skylanders/flameslinger.png" },
+            { nom: "Sunburn", lien: "skylander-sunburn.html", image: "image/skylanders/sunburn.png" },
+            { nom: "Sonic Boom", lien: "skylander-sonic-boom.html", image: "image/skylanders/sonic-boom.png" },
+            { nom: "Lightning Rod", lien: "skylander-lightning-rod.html", image: "image/skylanders/lightning-rod.png" },
+            { nom: "Whirlwind", lien: "skylander-whirlwind.html", image: "image/skylanders/whirlwind.png" },
+            { nom: "Warnado", lien: "skylander-warnado.html", image: "image/skylanders/warnado.png" },
+            { nom: "Trigger Happy", lien: "skylander-trigger-happy.html", image: "image/skylanders/trigger-happy.png" },
+            { nom: "Drobot", lien: "skylander-drobot.html", image: "image/skylanders/drobot.png" },
+            { nom: "Drill Sergeant", lien: "skylander-drill-sergeant.html", image: "image/skylanders/drill-sergeant.png" },
+            { nom: "Boomer", lien: "skylander-boomer.html", image: "image/skylanders/boomer.png" },
+            { nom: "Stealth Elf", lien: "skylander-stealth-elf.html", image: "image/skylanders/stealth-elf.png" },
+            { nom: "Stump Smash", lien: "skylander-stump-smash.html", image: "image/skylanders/stump-smash.png" },
+            { nom: "Zook", lien: "skylander-zook.html", image: "image/skylanders/zook.png" },
+            { nom: "Camo", lien: "skylander-camo.html", image: "image/skylanders/camo.png" },
+            { nom: "Chop Chop", lien: "skylander-chop-chop.html", image: "image/skylanders/chop-chop.png" },
+            { nom: "Cynder", lien: "skylander-cynder.html", image: "image/skylanders/cynder.png" },
+            { nom: "Ghost Roaster", lien: "skylander-ghost-roaster.html", image: "image/skylanders/ghost-roaster.png" },
+            { nom: "Hex", lien: "skylander-hex.html", image: "image/skylanders/hex.png" },
+
+            // --- JEU 2 : SKYLANDERS GIANTS (2012) ---
+            { nom: "Tree Rex", lien: "skylander-tree-rex.html", image: "image/skylanders/tree-rex.png" },
+            { nom: "Bouncer", lien: "skylander-bouncer.html", image: "image/skylanders/bouncer.png" },
+            { nom: "Crusher", lien: "skylander-crusher.html", image: "image/skylanders/crusher.png" },
+            { nom: "Eye-Brawl", lien: "skylander-eye-brawl.html", image: "image/skylanders/eye-brawl.png" },
+            { nom: "Hot Head", lien: "skylander-hot-head.html", image: "image/skylanders/hot-head.png" },
+            { nom: "Ninjini", lien: "skylander-ninjini.html", image: "image/skylanders/ninjini.png" },
+            { nom: "Thumpback", lien: "skylander-thumpback.html", image: "image/skylanders/thumpback.png" },
+            { nom: "Swarm", lien: "skylander-swarm.html", image: "image/skylanders/swarm.png" },
+            { nom: "Pop Fizz", lien: "skylander-pop-fizz.html", image: "image/skylanders/pop-fizz.png" },
+            { nom: "Chill", lien: "skylander-chill.html", image: "image/skylanders/chill.png" },
+            { nom: "Hot Dog", lien: "skylander-hot-dog.html", image: "image/skylanders/hot-dog.png" },
+            { nom: "Jet-Vac", lien: "skylander-jet-vac.html", image: "image/skylanders/jet-vac.png" },
+            { nom: "Sprocket", lien: "skylander-sprocket.html", image: "image/skylanders/sprocket.png" },
+            { nom: "Shroomboom", lien: "skylander-shroomboom.html", image: "image/skylanders/shroomboom.png" },
+            { nom: "Fright Rider", lien: "skylander-fright-rider.html", image: "image/skylanders/fright-rider.png" },
+            { nom: "Flashwing", lien: "skylander-flashwing.html", image: "image/skylanders/flashwing.png" },
+
+            // --- JEU 3 : SKYLANDERS SWAP FORCE (2013) ---
+            { nom: "Wash Buckler", lien: "skylander-wash-buckler.html", image: "image/skylanders/wash-buckler.png" },
+            { nom: "Blast Zone", lien: "skylander-blast-zone.html", image: "image/skylanders/blast-zone.png" },
+            { nom: "Freeze Blade", lien: "skylander-freeze-blade.html", image: "image/skylanders/freeze-blade.png" },
+            { nom: "Night Shift", lien: "skylander-night-shift.html", image: "image/skylanders/night-shift.png" },
+            { nom: "Rattle Shake", lien: "skylander-rattle-shake.html", image: "image/skylanders/rattle-shake.png" },
+            { nom: "Magna Charge", lien: "skylander-magna-charge.html", image: "image/skylanders/magna-charge.png" },
+            { nom: "Spy Rise", lien: "skylander-spy-rise.html", image: "image/skylanders/spy-rise.png" },
+            { nom: "Hoot Loop", lien: "skylander-hoot-loop.html", image: "image/skylanders/hoot-loop.png" },
+            { nom: "Trap Shadow", lien: "skylander-trap-shadow.html", image: "image/skylanders/trap-shadow.png" },
+            { nom: "Stink Bomb", lien: "skylander-stink-bomb.html", image: "image/skylanders/stink-bomb.png" },
+            { nom: "Grilla Drilla", lien: "skylander-grilla-drilla.html", image: "image/skylanders/grilla-drilla.png" },
+            { nom: "Boom Jet", lien: "skylander-boom-jet.html", image: "image/skylanders/boom-jet.png" },
+            { nom: "Free Ranger", lien: "skylander-free-ranger.html", image: "image/skylanders/free-ranger.png" },
+            { nom: "Rubble Rouser", lien: "skylander-rubble-rouser.html", image: "image/skylanders/rubble-rouser.png" },
+            { nom: "Doom Stone", lien: "skylander-doom-stone.html", image: "image/skylanders/doom-stone.png" },
+            { nom: "Fire Kraken", lien: "skylander-fire-kraken.html", image: "image/skylanders/fire-kraken.png" },
+            { nom: "Star Strike", lien: "skylander-star-strike.html", image: "image/skylanders/star-strike.png" },
+            { nom: "Dune Bug", lien: "skylander-dune-bug.html", image: "image/skylanders/dune-bug.png" },
+            { nom: "Rip Tide", lien: "skylander-rip-tide.html", image: "image/skylanders/rip-tide.png" },
+            { nom: "Punk Shock", lien: "skylander-punk-shock.html", image: "image/skylanders/punk-shock.png" },
+            { nom: "Scorp", lien: "skylander-scorp.html", image: "image/skylanders/scorp.png" },
+            { nom: "Slobber Tooth", lien: "skylander-slobber-tooth.html", image: "image/skylanders/slobber-tooth.png" },
+            { nom: "Fryno", lien: "skylander-fryno.html", image: "image/skylanders/fryno.png" },
+            { nom: "Smolderdash", lien: "skylander-smolderdash.html", image: "image/skylanders/smolderdash.png" },
+            { nom: "Scratch", lien: "skylander-scratch.html", image: "image/skylanders/scratch.png" },
+            { nom: "Pop Thorn", lien: "skylander-pop-thorn.html", image: "image/skylanders/pop-thorn.png" },
+            { nom: "Wind Up", lien: "skylander-wind-up.html", image: "image/skylanders/wind-up.png" },
+            { nom: "Countdown", lien: "skylander-countdown.html", image: "image/skylanders/countdown.png" },
+            { nom: "Bumble Blast", lien: "skylander-bumble-blast.html", image: "image/skylanders/bumble-blast.png" },
+            { nom: "Zoo Lou", lien: "skylander-zoo-lou.html", image: "image/skylanders/zoo-lou.png" },
+            { nom: "Grim Creeper", lien: "skylander-grim-creeper.html", image: "image/skylanders/grim-creeper.png" },
+            { nom: "Roller Brawl", lien: "skylander-roller-brawl.html", image: "image/skylanders/roller-brawl.png" },
+
+            // --- JEU 4 : SKYLANDERS TRAP TEAM (2014) ---
+            { nom: "Snap Shot", lien: "skylander-snap-shot.html", image: "image/skylanders/snap-shot.png" },
+            { nom: "Wallop", lien: "skylander-wallop.html", image: "image/skylanders/wallop.png" },
+            { nom: "Wildfire", lien: "skylander-wildfire.html", image: "image/skylanders/wildfire.png" },
+            { nom: "Gearshift", lien: "skylander-gearshift.html", image: "image/skylanders/gearshift.png" },
+            { nom: "Crypt King", lien: "skylander-crypt-king.html", image: "image/skylanders/crypt-king.png" },
+            { nom: "Gust X", lien: "skylander-gust-x.html", image: "image/skylanders/gust-x.png" },
+            { nom: "Bushwhack", lien: "skylander-bushwhack.html", image: "image/skylanders/bushwhack.png" },
+            { nom: "Blastermind", lien: "skylander-blastermind.html", image: "image/skylanders/blastermind.png" },
+            { nom: "Head Rush", lien: "skylander-head-rush.html", image: "image/skylanders/head-rush.png" },
+            { nom: "Ka-Boom", lien: "skylander-ka-boom.html", image: "image/skylanders/ka-boom.png" },
+            { nom: "Jawbreaker", lien: "skylander-jawbreaker.html", image: "image/skylanders/jawbreaker.png" },
+            { nom: "Short Cut", lien: "skylander-short-cut.html", image: "image/skylanders/short-cut.png" },
+            { nom: "Thunderbolt", lien: "skylander-thunderbolt.html", image: "image/skylanders/thunderbolt.png" },
+            { nom: "Tuff Luck", lien: "skylander-tuff-luck.html", image: "image/skylanders/tuff-luck.png" },
+            { nom: "Enigma", lien: "skylander-enigma.html", image: "image/skylanders/enigma.png" },
+            { nom: "Lob-Star", lien: "skylander-lob-star.html", image: "image/skylanders/lob-star.png" },
+            { nom: "Knight Light", lien: "skylander-knight-light.html", image: "image/skylanders/knight-light.png" },
+            { nom: "Knight Mare", lien: "skylander-knight-mare.html", image: "image/skylanders/knight-mare.png" },
+            { nom: "Food Fight", lien: "skylander-food-fight.html", image: "image/skylanders/food-fight.png" },
+            { nom: "Chopper", lien: "skylander-chopper.html", image: "image/skylanders/chopper.png" },
+            { nom: "Torch", lien: "skylander-torch.html", image: "image/skylanders/torch.png" },
+            { nom: "Blades", lien: "skylander-blades.html", image: "image/skylanders/blades.png" },
+            { nom: "Tread Head", lien: "skylander-tread-head.html", image: "image/skylanders/tread-head.png" },
+            { nom: "Fist Bump", lien: "skylander-fist-bump.html", image: "image/skylanders/fist-bump.png" },
+            { nom: "Trail Blazer", lien: "skylander-trail-blazer.html", image: "image/skylanders/trail-blazer.png" },
+            { nom: "Fling Kong", lien: "skylander-fling-kong.html", image: "image/skylanders/fling-kong.png" },
+            { nom: "High Five", lien: "skylander-high-five.html", image: "image/skylanders/high-five.png" },
+            { nom: "Deja Vu", lien: "skylander-deja-vu.html", image: "image/skylanders/deja-vu.png" },
+            { nom: "Cobra Cadabra", lien: "skylander-cobra-cadabra.html", image: "image/skylanders/cobra-cadabra.png" },
+            { nom: "Funny Bone", lien: "skylander-funny-bone.html", image: "image/skylanders/funny-bone.png" },
+            { nom: "Echo", lien: "skylander-echo.html", image: "image/skylanders/echo.png" },
+            { nom: "Flip Wreck", lien: "skylander-flip-wreck.html", image: "image/skylanders/flip-wreck.png" },
+            { nom: "Spotlight", lien: "skylander-spotlight.html", image: "image/skylanders/spotlight.png" },
+            { nom: "Blackout", lien: "skylander-blackout.html", image: "image/skylanders/blackout.png" },
+
+            // --- JEU 5 : SKYLANDERS SUPERCHARGERS (2015) ---
+            { nom: "Spitfire", lien: "skylander-spitfire.html", image: "image/skylanders/spitfire.png" },
+            { nom: "Stormblade", lien: "skylander-stormblade.html", image: "image/skylanders/stormblade.png" },
+            { nom: "Dive-Clops", lien: "skylander-dive-clops.html", image: "image/skylanders/dive-clops.png" },
+            { nom: "Fiesta", lien: "skylander-fiesta.html", image: "image/skylanders/fiesta.png" },
+            { nom: "High Volt", lien: "skylander-high-volt.html", image: "image/skylanders/high-volt.png" },
+            { nom: "Smash Hit", lien: "skylander-smash-hit.html", image: "image/skylanders/smash-hit.png" },
+            { nom: "Splat", lien: "skylander-splat.html", image: "image/skylanders/splat.png" },
+            { nom: "Thrillipede", lien: "skylander-thrillipede.html", image: "image/skylanders/thrillipede.png" },
+            { nom: "Astroblast", lien: "skylander-astroblast.html", image: "image/skylanders/astroblast.png" },
+            { nom: "Nightfall", lien: "skylander-nightfall.html", image: "image/skylanders/nightfall.png" },
+            { nom: "Super Shot Stealth Elf", lien: "skylander-super-shot-stealth-elf.html", image: "image/skylanders/super-shot-stealth-elf.png" },
+            { nom: "Shark Shooter Terrafin", lien: "skylander-shark-shooter-terrafin.html", image: "image/skylanders/shark-shooter-terrafin.png" },
+            { nom: "Hurricane Jet-Vac", lien: "skylander-hurricane-jet-vac.html", image: "image/skylanders/hurricane-jet-vac.png" },
+            { nom: "Gill Grunt Deep Dive", lien: "skylander-gill-grunt-deep-dive.html", image: "image/skylanders/gill-grunt-deep-dive.png" },
+            { nom: "Lava Lance Eruptor", lien: "skylander-lava-lance-eruptor.html", image: "image/skylanders/lava-lance-eruptor.png" },
+            { nom: "Big Bubble Pop Fizz", lien: "skylander-big-bubble-pop-fizz.html", image: "image/skylanders/big-bubble-pop-fizz.png" },
+            { nom: "Bone Bash Roller Brawl", lien: "skylander-bone-bash-roller-brawl.html", image: "image/skylanders/bone-bash-roller-brawl.png" },
+            { nom: "Double Dare Trigger Happy", lien: "skylander-double-dare-trigger-happy.html", image: "image/skylanders/double-dare-trigger-happy.png" },
+            { nom: "Big Bang Trigger Happy", lien: "skylander-big-bang-trigger-happy.html", image: "image/skylanders/big-bang-trigger-happy.png" },
+
+            // --- JEU 6 : SKYLANDERS IMAGINATORS (2016) ---
+            { nom: "King Pen", lien: "skylander-king-pen.html", image: "image/skylanders/king-pen.png" },
+            { nom: "Golden Queen", lien: "skylander-golden-queen.html", image: "image/skylanders/golden-queen.png" },
+            { nom: "Tri-Tip", lien: "skylander-tri-tip.html", image: "image/skylanders/tri-tip.png" },
+            { nom: "Barbella", lien: "skylander-barbella.html", image: "image/skylanders/barbella.png" },
+            { nom: "Ember", lien: "skylander-ember.html", image: "image/skylanders/ember.png" },
+            { nom: "Flare Wolf", lien: "skylander-flare-wolf.html", image: "image/skylanders/flare-wolf.png" },
+            { nom: "Air Strike", lien: "skylander-air-strike.html", image: "image/skylanders/air-strike.png" },
+            { nom: "Wild Storm", lien: "skylander-wild-storm.html", image: "image/skylanders/wild-storm.png" },
+            { nom: "Ro-Bow", lien: "skylander-ro-bow.html", image: "image/skylanders/ro-bow.png" },
+            { nom: "Chain Reaction", lien: "skylander-chain-reaction.html", image: "image/skylanders/chain-reaction.png" },
+            { nom: "Ambush", lien: "skylander-ambush.html", image: "image/skylanders/ambush.png" },
+            { nom: "Boom Bloom", lien: "skylander-boom-bloom.html", image: "image/skylanders/boom-bloom.png" },
+            { nom: "Mystical Tae Kwon Crow", lien: "skylander-mystical-tae-kwon-crow.html", image: "image/skylanders/mystical-tae-kwon-crow.png" },
+            { nom: "Chopscotch", lien: "skylander-chopscotch.html", image: "image/skylanders/chopscotch.png" },
+            { nom: "Pit Boss", lien: "skylander-pit-boss.html", image: "image/skylanders/pit-boss.png" },
+            { nom: "Starcast", lien: "skylander-starcast.html", image: "image/skylanders/starcast.png" },
+            { nom: "Aurora", lien: "skylander-aurora.html", image: "image/skylanders/aurora.png" },
+            { nom: "Blaster Tron", lien: "skylander-blaster-tron.html", image: "image/skylanders/blaster-tron.png" },
+            { nom: "Buckshot", lien: "skylander-buckshot.html", image: "image/skylanders/buckshot.png" },
+            { nom: "Mystic Seeker", lien: "skylander-mystic-seeker.html", image: "image/skylanders/mystic-seeker.png" },
+            { nom: "Wolfgang", lien: "skylander-wolfgang.html", image: "image/skylanders/wolfgang.png" },
+            { nom: "Hood Sickle", lien: "skylander-hood-sickle.html", image: "image/skylanders/hood-sickle.png" },
+            { nom: "Bad Juju", lien: "skylander-bad-juju.html", image: "image/skylanders/bad-juju.png" },
+            { nom: "Chef Pepper Jack", lien: "skylander-chef-pepper-jack.html", image: "image/skylanders/chef-pepper-jack.png" },
+            { nom: "Chompy Mage", lien: "skylander-chompy-mage.html", image: "image/skylanders/chompy-mage.png" },
+            { nom: "Dr. Krankcase", lien: "skylander-dr-krankcase.html", image: "image/skylanders/dr-krankcase.png" },
+            { nom: "Grave Clobber", lien: "skylander-grave-clobber.html", image: "image/skylanders/grave-clobber.png" },
+            { nom: "Pain-Yatta", lien: "skylander-pain-yatta.html", image: "image/skylanders/pain-yatta.png" },
+            { nom: "Tae Kwon Crow", lien: "skylander-tae-kwon-crow.html", image: "image/skylanders/tae-kwon-crow.png" },
+            { nom: "Crash Bandicoot", lien: "skylander-crash-bandicoot.html", image: "image/skylanders/crash-bandicoot.png" },
+            { nom: "Neo Cortex", lien: "skylander-neo-cortex.html", image: "image/skylanders/neo-cortex.png" }
+        ];
+
+        const grille = document.getElementById('grilleSkylanders');
+        const barre = document.getElementById('barreRecherche');
+
+        // Génère dynamiquement l'ensemble des boutons sur la page
+        function afficherSkylanders(listeFiltrée) {
+            grille.innerHTML = ""; 
+
+            if (listeFiltrée.length === 0) {
+                grille.innerHTML = `<p class="aucun-resultat">Aucun Skylander ne porte ce nom dans le grimoire...</p>`;
+                return;
+            }
+
+            listeFiltrée.forEach(skylander => {
+                // Charge l'image locale correspondante
+                const baliseImage = `<img src="${skylander.image}" alt="${skylander.nom}" class="skylander-thumb">`;
+                
+                const bouton = `
+                    <a href="${skylander.lien}" class="btn-skylanders">
+                        ${baliseImage}
+                        <span class="nom-texte">${skylander.nom}</span>
+                    </a>
+                `;
+                grille.innerHTML += bouton;
+            });
+        }
+
+        // Filtre la liste dès qu'une lettre est saisie dans l'input
+        barre.addEventListener('input', (e) => {
+            const recherche = e.target.value.toLowerCase();
+            const resultatFiltré = listeSkylanders.filter(skylander => {
+                return skylander.nom.toLowerCase().includes(recherche);
+            });
+            afficherSkylanders(resultatFiltré);
+        });
+
+        // Premier affichage complet de la liste des combattants au démarrage
+        afficherSkylanders(listeSkylanders);
+    </script>
+
+</body>
+</html>
